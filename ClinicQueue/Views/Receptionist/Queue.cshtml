@@ -1,0 +1,39 @@
+﻿@model List<ClinicQueue.Models.AppointmentModel>
+
+<h4 class="mb-3">📊 Appointment Queue</h4>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+
+        <thead class="table-primary">
+            <tr>
+                <th>Date</th>
+                <th>Slot</th>
+                <th>Token</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.appointmentDate</td>
+                    <td>@a.timeSlot</td>
+                    <td>@a.queueEntry.tokenNumber</td>
+                    <td>@a.queueEntry.status</td>
+
+                    <td>
+                        <a class="btn btn-sm btn-primary"
+                           asp-controller="Appointment"
+                           asp-action="Details"
+                           asp-route-id="@a.id">
+                            View
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

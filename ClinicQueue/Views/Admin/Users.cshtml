@@ -1,0 +1,41 @@
+﻿@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<h4 class="mb-3">👥 Users List</h4>
+<a class="btn btn-primary"
+   asp-controller="Admin"
+   asp-action="AddUser">
+    + Add User
+</a>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+
+        <thead class="table-primary">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.name</td>
+                    <td>@u.email</td>
+                    <td>
+                        <span class="badge bg-info text-dark">
+                            @u.role
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

@@ -1,0 +1,8 @@
+﻿@{
+    var controller =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    Layout = controller == "Account"
+        ? "~/Views/Shared/_LoginLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+}
